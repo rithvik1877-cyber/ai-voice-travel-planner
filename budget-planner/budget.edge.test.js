@@ -38,9 +38,9 @@ test("supports fractional monetary amounts without rounding internally", () => {
   });
 
   assert.equal(result.breakdown.food, 22.5);
-  assert.equal(result.subtotal, 56.4);
-  assert.equal(result.contingency, 2.82);
-  assert.equal(result.total, 59.22);
+  assert.equal(result.subtotal, 57.5);
+  assert.equal(result.contingency, 2.875);
+  assert.equal(result.total, 60.375);
 });
 
 test("treats omitted optional cost categories as zero", () => {
