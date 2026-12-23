@@ -1,0 +1,24 @@
+name: Trip budget tests
+
+on:
+  push:
+    paths:
+      - "budget-planner/**"
+      - ".github/workflows/trip-budget-tests.yml"
+  pull_request:
+    paths:
+      - "budget-planner/**"
+      - ".github/workflows/trip-budget-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run unit tests
+        run: node --test budget-planner/budget.test.js
